@@ -1,3 +1,8 @@
+const nouns = [
+  'time', 'year', 'people', 'way', 'day', 'man', 'thing', 'woman', 'life', 'child',
+  'world', 'school', 'state', 'family', 'student', 'group', 'country', 'problem', 'hand', 'part'
+];
+
 const resultEl = document.getElementById('result')
 const lengthEl = document.getElementById('length')
 const uppercaseEl = document.getElementById('uppercase')
@@ -69,4 +74,53 @@ function getRandomNumber() {
 function getRandomSymbol() {
     const symbols = '!@#$%^&*(){}[]=<>/,.'
     return symbols[Math.floor(Math.random() * symbols.length)]
+}
+
+// Username Generator Logic
+const usernameResultEl = document.getElementById('username-result');
+const generateUsernameEl = document.getElementById('generate-username');
+
+generateUsernameEl.addEventListener('click', () => {
+    usernameResultEl.innerText = generateUsername();
+});
+
+function generateUsername() {
+    const useTwoNouns = Math.random() > 0.5;
+    let username = '';
+
+    if (useTwoNouns) {
+        const noun1 = getRandomNoun();
+        const noun2 = getRandomNoun();
+        const capitalizedNoun1 = capitalizeNoun(noun1);
+        const capitalizedNoun2 = capitalizeNoun(noun2);
+        const numbers = generateRandomNumbers();
+        username = `${capitalizedNoun1}${numbers}${capitalizedNoun2}`;
+    } else {
+        const noun = getRandomNoun();
+        const capitalizedNoun = capitalizeNoun(noun);
+        const numbers = generateRandomNumbers();
+        username = `${capitalizedNoun}${numbers}`;
+    }
+
+    return username;
+}
+
+function getRandomNoun() {
+    return nouns[Math.floor(Math.random() * nouns.length)];
+}
+
+function capitalizeNoun(noun) {
+    if (Math.random() > 0.5) {
+        return noun.charAt(0).toUpperCase() + noun.slice(1);
+    }
+    return noun;
+}
+
+function generateRandomNumbers() {
+    const length = Math.floor(Math.random() * 5) + 1;
+    let numbers = '';
+    for (let i = 0; i < length; i++) {
+        numbers += Math.floor(Math.random() * 10);
+    }
+    return numbers;
 }
